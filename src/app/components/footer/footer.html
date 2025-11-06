@@ -1,0 +1,87 @@
+<footer class="footer">
+  <div class="container">
+    <h4>Pago con tarjeta</h4>
+
+    <div class="card-preview">
+      <div class="chip"></div>
+      <div class="numero">{{ cardPreview().numero }}</div>
+      <div class="row">
+        <div class="titular">{{ cardPreview().titular }}</div>
+        <div class="exp">{{ cardPreview().expiracion }}</div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Titular -->
+      <div class="field">
+        <label for="titular">Nombre del titular</label>
+        <input id="titular" formControlName="titular" type="text" placeholder="NOMBRE APELLIDO" />
+        <small class="error" *ngIf="submitted() && f['titular']?.invalid">
+          {{
+            f['titular']?.errors?.['required']
+              ? 'Requerido.'
+              : f['titular']?.errors?.['minlength']
+              ? 'Mínimo 3 caracteres.'
+              : ''
+          }}
+        </small>
+      </div>
+
+      <!-- Número de tarjeta -->
+      <div class="field">
+        <label for="numero">Número de tarjeta</label>
+        <input
+          id="numero"
+          formControlName="numero"
+          type="text"
+          maxlength="23"
+          inputmode="numeric"
+          (input)="onNumeroInput($event)"
+          placeholder="#### #### #### ####"
+        />
+        <small class="error" *ngIf="submitted() && f['numero']?.invalid">
+          <span *ngIf="f['numero']?.errors?.['required']">Requerido.</span>
+          <span *ngIf="f['numero']?.errors?.['luhn']">Número inválido.</span>
+        </small>
+      </div>
+
+      <!-- Expiración y CVV -->
+      <div class="row-2">
+        <div class="field small">
+          <label for="expiracion">Expiración (MM/AA)</label>
+          <input
+            id="expiracion"
+            formControlName="expiracion"
+            type="text"
+            maxlength="5"
+            inputmode="numeric"
+            placeholder="MM/AA"
+            (input)="onExpiracionInput($event)"
+          />
+          <small class="error" *ngIf="submitted() && f['expiracion']?.invalid">
+            <span *ngIf="f['expiracion']?.errors?.['expiracionFormato']">Formato inválido.</span>
+            <span *ngIf="f['expiracion']?.errors?.['expiracionVencida']">Tarjeta vencida.</span>
+          </small>
+        </div>
+
+        <div class="field small">
+          <label for="cvv">CVV</label>
+          <input
+            id="cvv"
+            formControlName="cvv"
+            type="password"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="123"
+          />
+          <small class="error" *ngIf="submitted() && f['cvv']?.invalid">
+            <span *ngIf="f['cvv']?.errors?.['required']">Requerido.</span>
+            <span *ngIf="f['cvv']?.errors?.['pattern']">3 o 4 dígitos.</span>
+          </small>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Pagar</button>
+    </form>
+  </div>
+</footer>

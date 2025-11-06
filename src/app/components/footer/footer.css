@@ -1,0 +1,163 @@
+/* ===== Layout base del footer ===== */
+.footer {
+  background: #0f172a; /* azul oscuro */
+  padding: 32px 16px;
+  color: #e2e8f0;
+}
+
+.footer .container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ===== Título ===== */
+.footer h4 {
+  margin: 0 0 16px 0;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ===== Paneles: preview + formulario ===== */
+.card-preview {
+  background: linear-gradient(135deg, #1f2937, #374151);
+  color: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  margin: 12px 0 18px;
+  transform: translateZ(0);
+}
+
+.card-preview .chip {
+  width: 44px;
+  height: 30px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55));
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.card-preview .numero {
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-preview .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-preview .titular,
+.card-preview .exp {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+/* ===== Formulario ===== */
+form {
+  background: #0b1224; /* un poco más claro que el fondo del footer */
+  border: 1px solid rgba(226,232,240,0.06);
+  backdrop-filter: blur(4px);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+
+.field input {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  font-size: 0.95rem;
+}
+
+.field input::placeholder {
+  color: #6b7280;
+}
+
+.field input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96,165,250,.15);
+  background: #0f172a;
+}
+
+/* 2 columnas para expiración/CVV */
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field.small {}
+
+/* ===== Errores ===== */
+.error {
+  color: #f87171; /* rojo suave */
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+
+/* ===== Botón ===== */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  color: #0b1224;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 22px rgba(99,102,241,0.25);
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 26px rgba(34,211,238,0.25);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.998);
+}
+
+/* Si quieres deshabilitar cuando el form sea inválido, añade [disabled] en HTML */
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+/* ===== Responsivo ===== */
+@media (min-width: 768px) {
+  .footer h4 {
+    font-size: 1.25rem;
+  }
+  .card-preview .numero {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
